@@ -31,13 +31,23 @@ For each skill the check lists:
 
 ## Add or remove a skill
 
-- **Add from upstream:** copy the folder into `skills/`, add it to `upstream.json` and CREDITS.md, add a `## Next →` section, place it in a stage in the [README](README.md) table and in the `knightstack` skill's map.
-- **Remove:** delete the folder and its entries in `upstream.json`, CREDITS.md, the README and the `knightstack` map. Then grep for references to it in other skills.
-- **Write a new one:** add it under `skills/`, put it in the README table and the `knightstack` map, and list it under "Written for knightstack" in CREDITS.md.
+- **Add from upstream:** copy the folder into `skills/`, add it to `upstream.json` and CREDITS.md, add a `## Next →` section, place it in a stage in the [README](README.md) table, in the `knightstack` skill's map and in `STAGE_OF` ([the stage strip](#the-stage-strip)).
+- **Remove:** delete the folder and its entries in `upstream.json`, CREDITS.md, the README, the `knightstack` map and `STAGE_OF`. Then grep for references to it in other skills.
+- **Write a new one:** add it under `skills/`, put it in the README table, the `knightstack` map and `STAGE_OF`, and list it under "Written for knightstack" in CREDITS.md.
+
+## The stage strip
+
+`hooks/` is a Claude Code mod that shows the current stage above the prompt. Two parts copy the `knightstack` skill, so change them together:
+
+- `hooks/detect.ts` follows the skill's "Find the stage" list, in the same order.
+- `STAGE_OF` in `hooks/register.tsx` follows its stage map. Adding, moving or removing a skill means updating it. Resume skills are left out because they move no stage.
+
+Keep `"hooks": {}` in `.codex-plugin/plugin.json`. Codex can't run the mod, and without that line it reads `hooks/hooks.json` by default and warns that it can't parse it.
 
 ## Before committing
 
 ```bash
+claude plugin validate . && claude plugin test .
 python scripts/check-upstream.py --selftest
 grep -rn -E 'setup-matt-pocock|code-review|domain-modeling|codebase-design' skills   # should print nothing
 ```

@@ -56,6 +56,17 @@ knightstack has no version numbers. Every commit to `main` is the new version.
 
 Every skill ends with a **Next →** line naming the skill to run after it. When you're lost, `/knightstack` reads the repo (idea brief, spec, tickets, branch, PR) and tells you the stage and the next step.
 
+### The stage strip (Claude Code)
+
+In Claude Code the plugin also shows the current stage above the prompt, with the PR, ticket or spec behind it and the next skill to run:
+
+```
+○ Validate  ○ Think  ○ Plan  ○ Build  ○ Review  ● Ship
+PR #12, checks pass  Next → babysit-pr
+```
+
+It uses the same read-only checks as `/knightstack`, through `git` and the `gh` CLI, and a knightstack skill you run moves it straight away. It reads GitHub issues and `.scratch/` tickets, not GitLab. `/stage` hides it or brings it back.
+
 ### The typical path
 
 1. **`grill-my-idea`** interviews you one question at a time, using Hormozi's starving-crowd test, value equation, offer and Core Four lead channels, plus unit economics (LTV:CAC ≥ 3:1), competitors and the riskiest assumption. It checks your claims against the web. It ends with **Build / Test first / Kill** and a brief in `docs/ideas/`.
