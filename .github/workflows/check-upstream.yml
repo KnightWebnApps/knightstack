@@ -1,0 +1,42 @@
+name: Check upstream skills
+
+on:
+  schedule:
+    - cron: "0 14 * * 1" # Mondays 14:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check upstream
+        id: check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          python3 scripts/check-upstream.py > report.txt
+          code=$?
+          cat report.txt
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          [ "$code" -le 1 ] # exit 2 (a check failed) fails the job
+
+      - name: Open or update the updates issue
+        if: steps.check.outputs.code == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create upstream-updates --color 5319e7 --description "Upstream skills changed since their pins" --force
+          body="$(printf 'Upstream skills changed since their pins in `upstream.json`. Sync them with [MAINTAINING.md](%s/%s/blob/main/MAINTAINING.md).\n\n```\n%s\n```\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$(cat report.txt)")"
+          n="$(gh issue list --label upstream-updates --state open --json number --jq '.[0].number')"
+          if [ -n "$n" ]; then
+            gh issue edit "$n" --body "$body"
+          else
+            gh issue create --title "Upstream skill updates available" --label upstream-updates --body "$body"
+          fi

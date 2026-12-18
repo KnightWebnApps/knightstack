@@ -1,0 +1,49 @@
+{
+  "mattpocock/skills": {
+    "commit": "61703f8f71d668e40369940cc95e0d758d02e67b",
+    "skills": {
+      "grilling": "skills/productivity/grilling",
+      "grill-me": "skills/productivity/grill-me",
+      "handoff": "skills/productivity/handoff",
+      "to-spec": "skills/engineering/to-spec",
+      "to-tickets": "skills/engineering/to-tickets",
+      "wayfinder": "skills/engineering/wayfinder",
+      "implement": "skills/engineering/implement",
+      "implement-spec": "skills/engineering/implement-spec",
+      "tdd": "skills/engineering/tdd",
+      "prototype": "skills/engineering/prototype",
+      "diagnosing-bugs": "skills/engineering/diagnosing-bugs",
+      "review": "skills/engineering/code-review",
+      "pr": "skills/engineering/pr",
+      "knightstack/defaults": "skills/engineering/setup-matt-pocock-skills"
+    }
+  },
+  "t3dotgg/tstack": {
+    "commit": "b4260d887cf22bd26617cdf86847138577d46414",
+    "skills": {
+      "catch-up": "skills/catch-up",
+      "leaving-pr-comments": "skills/leaving-pr-comments",
+      "file-pr": "skills/file-pr",
+      "babysit-pr": "skills/babysit-pr",
+      "full-stop": "skills/full-stop",
+      "full-send": "skills/full-send",
+      "takeover": "skills/takeover"
+    }
+  },
+  "michael-denyer/pstack-claude": {
+    "commit": "e7a33843782be4657b28b1207c24a51cb722d96e",
+    "skills": {
+      "reframe": "plugins/pstack/skills/reframe",
+      "blast-radius": "plugins/pstack/skills/blast-radius",
+      "deslop": "plugins/pstack/skills/deslop",
+      "thermo-nuclear-review": "plugins/pstack/skills/thermo-nuclear-review",
+      "ketchup": "plugins/pstack/skills/ketchup"
+    }
+  },
+  "DietrichGebert/ponytail": {
+    "commit": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+    "skills": {
+      "ponytail": "skills/ponytail"
+    }
+  }
+}

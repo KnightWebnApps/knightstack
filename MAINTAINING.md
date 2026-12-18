@@ -1,0 +1,43 @@
+# Maintaining knightstack
+
+This is the workflow for developing knightstack itself. It is not shipped to people who install the stack.
+
+## Check upstream for updates
+
+Most skills are copies of upstream skills, each pinned to a commit in [`upstream.json`](upstream.json).
+
+```bash
+python scripts/check-upstream.py          # set GITHUB_TOKEN or GH_TOKEN to avoid rate limits
+```
+
+For each upstream repo it prints `current`, "new commits, none touch our skills" (just bump the pin), or the list of our skills whose upstream folder changed, with a compare link. Exit code `0` means everything is current, `1` means updates are available, `2` means a check failed.
+
+A GitHub Action ([`.github/workflows/check-upstream.yml`](.github/workflows/check-upstream.yml)) runs it every Monday and opens or updates one issue labelled `upstream-updates` when something changed. Run it by hand before any release, or trigger the action from the Actions tab.
+
+## Sync a changed skill
+
+For each skill the check lists:
+
+1. **Read the upstream diff** for that folder between the pinned commit and HEAD (the compare link, or `https://github.com/<repo>/compare/<pin>...<head>`).
+2. **Decide**: take it, take part of it, or skip it. Skip changes that pull in a skill knightstack doesn't ship, or that undo a knightstack decision.
+3. **Apply it by hand** to `skills/<skill>/`. Upstream files can't be copied straight over, because they'd overwrite knightstack's changes. Keep:
+   - the `## Next →` section at the end
+   - the tracker/labels setup sentence (it replaces upstream's `setup-matt-pocock-skills` line)
+   - every change in that skill's row of [CREDITS.md](CREDITS.md)
+4. **Check for new cross-references.** Search the new upstream text for skill calls (`Skill tool with "…"`, `` `some-skill` ``, `../other-skill/`). Each one must point at a skill knightstack ships, or be inlined or removed.
+5. **Update the pin** in `upstream.json` to the new HEAD commit (one pin per repo, so sync every changed skill from that repo in the same pass, or note in the commit which ones you skipped).
+6. **Update CREDITS.md** if the changes column for a skill changed.
+7. **Rerun the check.** That repo should now say `current`.
+
+## Add or remove a skill
+
+- **Add from upstream:** copy the folder into `skills/`, add it to `upstream.json` and CREDITS.md, add a `## Next →` section, place it in a stage in the [README](README.md) table and in the `knightstack` skill's map.
+- **Remove:** delete the folder and its entries in `upstream.json`, CREDITS.md, the README and the `knightstack` map. Then grep for references to it in other skills.
+- **Write a new one:** add it under `skills/`, put it in the README table and the `knightstack` map, and list it under "Written for knightstack" in CREDITS.md.
+
+## Before committing
+
+```bash
+python scripts/check-upstream.py --selftest
+grep -rn -E 'setup-matt-pocock|code-review|domain-modeling|codebase-design' skills   # should print nothing
+```
