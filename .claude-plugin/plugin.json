@@ -8,6 +8,7 @@
   "homepage": "https://github.com/KnightWebnApps/knightstack",
   "repository": "https://github.com/KnightWebnApps/knightstack",
   "license": "MIT",
+  "types": "./types/index.d.ts",
   "keywords": [
     "workflow",
     "skills",

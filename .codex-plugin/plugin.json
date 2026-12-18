@@ -18,6 +18,7 @@
     "idea-validation"
   ],
   "skills": "./skills/",
+  "hooks": {},
   "interface": {
     "displayName": "knightstack",
     "shortDescription": "Validate, think, plan, build, review, ship, resume",
