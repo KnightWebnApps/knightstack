@@ -4,18 +4,36 @@ A curated coding workflow for AI agents: **validate the idea, think, plan, build
 
 It's plain [Agent Skills](https://agentskills.io) (`SKILL.md` folders), so it works in Claude Code, Codex and any harness that reads them.
 
-## Install
+## Install and update
 
-```bash
-# Codex, Cursor, opencode and other harnesses
-npx skills add KnightWebnApps/knightstack
+There's no setup step. After installing, run `/knightstack` in any repo and it tells you where you are.
 
-# Claude Code
+**Claude Code**
+
+```
 /plugin marketplace add KnightWebnApps/knightstack
 /plugin install knightstack@knightstack
 ```
 
-There's no setup step. Run `/knightstack` in any repo and it tells you where you are.
+Then turn on auto-update: `/plugin` → **Marketplaces** → **knightstack** → enable auto-update. Claude Code leaves auto-update off for every marketplace that isn't Anthropic's, and a marketplace can't switch it on for you. Without it, update by hand with `/plugin marketplace update knightstack`.
+
+**Codex**
+
+```bash
+codex plugin marketplace add KnightWebnApps/knightstack
+codex plugin add knightstack@knightstack
+```
+
+To update, run `codex plugin marketplace upgrade knightstack`, then `codex plugin add knightstack@knightstack` again.
+
+**Cursor, Copilot, opencode, Gemini and other harnesses**
+
+```bash
+npx skills add KnightWebnApps/knightstack
+npx skills update          # later, to update
+```
+
+knightstack has no version numbers. Every commit to `main` is the new version.
 
 ## The workflow
 

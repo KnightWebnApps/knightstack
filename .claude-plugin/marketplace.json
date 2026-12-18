@@ -1,8 +1,16 @@
 {
   "name": "knightstack",
-  "owner": { "name": "KnightWebnApps", "url": "https://github.com/KnightWebnApps" },
+  "owner": {
+    "name": "KnightWebnApps",
+    "url": "https://github.com/KnightWebnApps"
+  },
   "description": "knightstack: a curated seven-stage coding workflow for Claude Code, Codex and other harnesses.",
   "plugins": [
-    { "name": "knightstack", "source": "./", "description": "Validate, think, plan, build, review, ship, resume.", "version": "0.1.0" }
+    {
+      "name": "knightstack",
+      "source": "./",
+      "description": "Validate, think, plan, build, review, ship, resume.",
+      "category": "productivity"
+    }
   ]
 }

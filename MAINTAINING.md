@@ -41,3 +41,15 @@ For each skill the check lists:
 python scripts/check-upstream.py --selftest
 grep -rn -E 'setup-matt-pocock|code-review|domain-modeling|codebase-design' skills   # should print nothing
 ```
+
+## Releasing
+
+Every push to `main` is a release. None of the manifests has a `version` field, and that's on purpose:
+
+- **Claude Code** uses the commit SHA as the version when `version` is missing. If one is set, users only get an update when it changes.
+- **Codex** stores installs in a folder named after the version. With no version it refetches on `codex plugin add`.
+- **`npx skills`** updates from the repo on `npx skills update`.
+
+So don't add a `version` to `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json` or `.codex-plugin/plugin.json`. If you ever do, it has to be bumped on every release, in every manifest.
+
+Manifests: `.claude-plugin/` (Claude Code plugin + marketplace), `.codex-plugin/plugin.json` (Codex plugin), `.agents/plugins/marketplace.json` (Codex marketplace). `npx skills` needs no manifest: it finds `skills/*/SKILL.md`. Check the Claude side with `claude plugin validate .`.

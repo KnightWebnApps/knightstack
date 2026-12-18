@@ -1,0 +1,32 @@
+{
+  "name": "knightstack",
+  "description": "A curated seven-stage coding workflow: validate the idea, think, plan, build, review, ship, resume. Best-of skills from Matt Pocock, tstack, pstack and ponytail, plus grill-my-idea.",
+  "author": {
+    "name": "KnightWebnApps",
+    "url": "https://github.com/KnightWebnApps"
+  },
+  "homepage": "https://github.com/KnightWebnApps/knightstack",
+  "repository": "https://github.com/KnightWebnApps/knightstack",
+  "license": "MIT",
+  "keywords": [
+    "workflow",
+    "skills",
+    "grilling",
+    "tdd",
+    "code-review",
+    "pull-requests",
+    "idea-validation"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "knightstack",
+    "shortDescription": "Validate, think, plan, build, review, ship, resume",
+    "developerName": "KnightWebnApps",
+    "category": "Productivity",
+    "defaultPrompt": [
+      "/knightstack: where am I and what's next?",
+      "Grill my idea before we build it.",
+      "Implement the next ticket."
+    ]
+  }
+}
